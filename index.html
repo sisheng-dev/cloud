@@ -89,6 +89,52 @@ main{flex:1;min-width:0;padding:26px 28px 60px;position:relative}
 .miss span{font-size:1rem}
 .miss:hover{opacity:1;border-color:var(--pink);color:var(--pink);transform:translateY(-6px)}
 .gap{flex:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--bg2);border:2px solid var(--panel);border-radius:18px;padding:14px 16px}
+.stat small{color:var(--muted);font-weight:600}
+.stat b{display:block;font-size:1.6rem;margin-top:2px}
+.stat.hi{background:linear-gradient(135deg,rgba(247,182,210,.22),rgba(201,182,247,.18));border-color:rgba(247,182,210,.4)}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bg2);margin:4px 0 10px}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:22px;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend u{width:10px;height:10px;border-radius:50%;display:inline-block}
+.slist{display:grid;gap:10px}
+.srow{display:flex;align-items:center;gap:14px;background:var(--bg2);border:2px solid var(--panel);border-radius:18px;padding:12px 16px;cursor:pointer;text-align:left;width:100%;transition:transform .15s,border-color .15s}
+.srow:hover{transform:translateY(-2px);border-color:var(--lav)}
+.dot{width:42px;height:42px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;color:#33224a}
+.srow .m{flex:1;min-width:0}
+.srow .m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow small{color:var(--muted)}
+.chip{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.75rem;font-weight:700;color:#33224a;margin-right:6px}
+.srow .c{text-align:right;flex:none}
+.srow .c b{display:block}
+#smodal,#wmodal{position:fixed;inset:0;z-index:10;background:rgba(15,13,35,.7);display:none;align-items:center;justify-content:center;padding:16px}
+#smodal.on,#wmodal.on{display:flex}
+.seg{display:inline-flex;background:var(--bg2);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.wcard{background:var(--bg2);border:2px solid var(--panel);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s;display:flex;flex-direction:column}
+.wcard:hover{transform:translateY(-3px);border-color:var(--lav)}
+.wimg{aspect-ratio:1;background:linear-gradient(135deg,rgba(247,182,210,.2),rgba(201,182,247,.2));display:flex;align-items:center;justify-content:center;font-size:2.2rem;overflow:hidden}
+.wimg img,.dot img{width:100%;height:100%;object-fit:cover}
+.dot{overflow:hidden}
+.wbody{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wbody b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbody small,.wbody a{color:var(--muted);font-size:.8rem}
+.tag{border:0;border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:700;cursor:pointer}
+.tag.want{background:var(--butter);color:#4a3a10}.tag.have{background:var(--mint);color:#1d3a30}
+.wboard{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.wcol{background:rgba(48,44,92,.35);border-radius:18px;padding:12px}
+.wcol h3{margin:0 0 10px;font-size:1rem}
+.wboard .wgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.pick{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.pick .wimg{width:96px;height:96px;border-radius:16px;flex:none}
+label.btn{display:inline-block}
+@media(max-width:720px){.nav{font-size:.78rem;gap:5px}.wboard{grid-template-columns:1fr}}
+.field input[type=date]{color-scheme:dark}
+@media(max-width:720px){.nav[disabled]{display:none}}
 .empty{padding:50px 10px;text-align:center;color:var(--muted)}
 /* modal */
 #modal,#qmodal{position:fixed;inset:0;z-index:10;background:rgba(15,13,35,.7);display:none;align-items:center;justify-content:center;padding:16px}
@@ -115,8 +161,8 @@ main{flex:1;min-width:0;padding:26px 28px 60px;position:relative}
   <div class="shoot"></div><div class="shoot s2"></div>
   <div class="lockcard" id="lockcard">
     <div class="moon" aria-hidden="true"></div>
-    <h1>Sanya’s Smooth Brain</h1>
-    <p>hydrate don't die-drate.</p>
+    <h1>Sanya’s Library</h1>
+    <p>Shh, the books are sleeping. Sign in to wake them.</p>
     <label class="field">Username<input id="u" autocomplete="off" value=""></label>
     <label class="field">Password<input id="p" type="password" autocomplete="off"></label>
     <div id="err" role="alert"></div>
@@ -126,14 +172,17 @@ main{flex:1;min-width:0;padding:26px 28px 60px;position:relative}
 
 <div id="app">
   <aside>
-    <div class="brand"><span class="logo">✦</span><div><b>Sanya’s Space</b><small>cozy corner</small></div></div>
+    <div class="brand"><span class="logo">✦</span><div><b>Sanya’s space</b><small>cozy corner</small></div></div>
     <nav>
-      <button class="nav act"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>Bookshelf</button>
+      <button class="nav act" id="nav-books"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>Bookshelf</button>
+      <button class="nav" id="nav-subs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Subscriptions</button>
+      <button class="nav" id="nav-wish"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Wishlist</button>
       <button class="nav" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>More pages soon</button>
     </nav>
     <div class="who"><span class="av">S</span><span>admin</span><button class="btn ghost sm" id="out">Log out</button></div>
   </aside>
   <main>
+    <div id="pg-books">
     <div class="top"><h1>My bookshelf</h1><button class="btn" id="add">+ Add book</button></div>
     <p class="sub" id="count"></p>
     <div class="tools">
@@ -144,6 +193,24 @@ main{flex:1;min-width:0;padding:26px 28px 60px;position:relative}
       <input type="file" id="file" accept="application/json" hidden>
     </div>
     <div class="case" id="case"></div>
+    </div>
+    <div id="pg-subs" hidden>
+      <div class="top"><h1>Subscriptions</h1><button class="btn" id="sadd">+ Add subscription</button></div>
+      <p class="sub" id="scount"></p>
+      <div class="cards"><div class="stat hi"><small>Per month</small><b id="s-mo">$0</b></div><div class="stat"><small>Per year</small><b id="s-yr">$0</b></div><div class="stat"><small>Subscriptions</small><b id="s-n">0</b></div></div>
+      <div class="bar" id="s-bar"></div><div class="legend" id="s-leg"></div>
+      <div class="tools"><select id="s-cat" aria-label="Filter by category"></select><select id="s-sort" aria-label="Sort"><option value="cost">Highest cost</option><option value="name">Name</option><option value="renew">Next renewal</option></select><button class="btn ghost" id="s-demo" style="display:none">Clear samples</button></div>
+      <div class="slist" id="s-list"></div>
+    </div>
+    <div id="pg-wish" hidden>
+      <div class="top"><h1>Wishlist</h1><button class="btn" id="wadd">+ Add wish</button></div>
+      <p class="sub" id="wcount"></p>
+      <div class="tools">
+        <div class="seg" id="w-filter"><button data-f="all" class="on">All</button><button data-f="want">Want it</button><button data-f="have">Have it</button></div>
+        <div class="seg" id="w-view"><button data-v="gallery" class="on">Gallery</button><button data-v="list">List</button><button data-v="board">Board</button></div>
+      </div>
+      <div id="w-body"></div>
+    </div>
   </main>
 </div>
 
@@ -164,6 +231,29 @@ main{flex:1;min-width:0;padding:26px 28px 60px;position:relative}
   <h3 id="qt">Add this volume?</h3>
   <p class="sub" id="q-sub" style="margin-bottom:12px"></p>
   <div class="acts"><button class="btn ghost" id="q-cancel">Not yet</button><button class="btn" id="q-ok">Yes, add it</button></div>
+</div></div>
+<div id="wmodal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wmt">
+  <h3 id="wmt">Add a wish</h3>
+  <div class="pick"><div class="wimg" id="w-prev">🎀</div><div><label class="btn ghost sm" for="w-file">Add picture</label><input type="file" id="w-file" accept="image/*" hidden><button class="btn ghost sm" id="w-clear" type="button" style="display:none;margin-top:8px">Remove picture</button></div></div>
+  <label class="field">Name<input id="w-name"></label>
+  <div class="two">
+    <label class="field">Price ($)<input id="w-price" type="number" min="0" step="0.01" placeholder="optional"></label>
+    <label class="field">Status<select id="w-status"><option value="want">Want it</option><option value="have">Have it</option></select></label>
+  </div>
+  <label class="field">Link (optional)<input id="w-link" placeholder="where to buy it"></label>
+  <div class="acts"><button class="btn danger" id="w-del" style="margin-right:auto">Delete</button><button class="btn ghost" id="w-cancel">Cancel</button><button class="btn" id="w-save">Save</button></div>
+</div></div>
+<div id="smodal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="smt">
+  <h3 id="smt">Add a subscription</h3>
+  <label class="field">Name<input id="s-name"></label>
+  <div class="two">
+    <label class="field">Cost ($)<input id="s-cost" type="number" min="0" step="0.01"></label>
+    <label class="field">Billed<select id="s-cycle"><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="weekly">Weekly</option></select></label>
+  </div>
+  <label class="field">Category<input id="s-catin" list="cat-list" placeholder="pick one or type your own"></label>
+  <datalist id="cat-list"></datalist>
+  <label class="field">Next renewal (optional)<input id="s-date" type="date"></label>
+  <div class="acts"><button class="btn danger" id="s-del" style="margin-right:auto">Delete</button><button class="btn ghost" id="s-cancel">Cancel</button><button class="btn" id="s-save">Save</button></div>
 </div></div>
 <div id="toast"></div>
 
@@ -195,7 +285,7 @@ function unlock(){
 }
 $('go').onclick=unlock;
 $('out').onclick=function(){
-  closeModal();$('qmodal').className='';$('u').value='';$('p').value='';$('err').textContent='';
+  closeModal();$('qmodal').className='';$('smodal').className='';$('wmodal').className='';$('u').value='';$('p').value='';$('err').textContent='';
   $('app').className='';var L=$('lock');L.style.display='';L.classList.remove('leaving');
   var c=$('lockcard');c.style.animation='none';void c.offsetWidth;c.style.animation='';
 };
@@ -305,6 +395,111 @@ $('file').onchange=function(e){
   r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;books=d;save();render();toast('Backup loaded')}catch(x){toast('That file isn’t a bookshelf backup')}};
   r.readAsText(f);e.target.value='';
 };
+/* subscriptions */
+var SKEY='sanya-subs-v1',CATS=['Entertainment','Music','Software','Gaming','Shopping','Health','Utilities','Other'],subs=sload(),sEdit=null;
+function sload(){try{var r=localStorage.getItem(SKEY);if(r)return JSON.parse(r)}catch(e){}
+  return [['Streaming plan',11.99,'monthly','Entertainment'],['Music',10.99,'monthly','Music'],['Cloud storage',29.99,'yearly','Software']].map(function(x){return{id:uid(),name:x[0],cost:x[1],cycle:x[2],cat:x[3],date:'',demo:true}})}
+function ssave(){try{localStorage.setItem(SKEY,JSON.stringify(subs))}catch(e){}}
+function mo(s){return s.cycle==='yearly'?s.cost/12:s.cycle==='weekly'?s.cost*52/12:s.cost}
+function money(n){return '$'+n.toFixed(2)}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function catColor(c){return COLORS[hash((c||'').toLowerCase())%COLORS.length]}
+function nextDate(s){if(!s.date)return null;var d=new Date(s.date+'T00:00:00'),t=new Date(),n=0;t.setHours(0,0,0,0);
+  while(d<t&&n<600){if(s.cycle==='yearly')d.setFullYear(d.getFullYear()+1);else if(s.cycle==='weekly')d.setDate(d.getDate()+7);else d.setMonth(d.getMonth()+1);n++}return d}
+function srender(){
+  var tot=0,cats=[],by={};
+  subs.forEach(function(s){tot+=mo(s);by[s.cat]=(by[s.cat]||0)+mo(s);if(cats.indexOf(s.cat)<0)cats.push(s.cat)});
+  $('s-mo').textContent=money(tot);$('s-yr').textContent=money(tot*12);$('s-n').textContent=subs.length;
+  $('scount').textContent=subs.length?'Everything you pay for, in one place':'No subscriptions yet. Add your first one.';
+  var sel=$('s-cat'),cur=sel.value;sel.innerHTML='<option value="">All categories</option>'+cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');sel.value=cats.indexOf(cur)>-1?cur:'';
+  var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+  $('s-bar').innerHTML=keys.map(function(k){return '<i style="width:'+(tot?by[k]/tot*100:0)+'%;background:'+catColor(k)+'"></i>'}).join('');
+  $('s-leg').innerHTML=keys.map(function(k){return '<span><u style="background:'+catColor(k)+'"></u>'+esc(k)+' '+money(by[k])+'/mo</span>'}).join('');
+  var all=CATS.concat(cats.filter(function(c){return CATS.indexOf(c)<0}));$('cat-list').innerHTML=all.map(function(c){return '<option value="'+esc(c)+'">'}).join('');
+  $('s-demo').style.display=subs.some(function(s){return s.demo})?'':'none';
+  var f=sel.value,sort=$('s-sort').value,box=$('s-list');
+  var list=subs.filter(function(s){return !f||s.cat===f});
+  list.sort(function(a,b){if(sort==='name')return a.name.localeCompare(b.name);if(sort==='renew'){var x=nextDate(a),y=nextDate(b);return (x?+x:9e15)-(y?+y:9e15)}return mo(b)-mo(a)});
+  box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="empty">Nothing here yet.</div>';return}
+  list.forEach(function(s){
+    var d=nextDate(s),ren=d?' · renews '+d.toLocaleDateString(undefined,{month:'short',day:'numeric'}):'',b=document.createElement('button');b.className='srow';
+    b.innerHTML='<span class="dot" style="background:'+catColor(s.cat)+'">'+esc(s.name.charAt(0).toUpperCase())+'</span><span class="m"><b>'+esc(s.name)+'</b><small><span class="chip" style="background:'+catColor(s.cat)+'">'+esc(s.cat)+'</span>'+ren.replace(/^ · /,'')+'</small></span><span class="c"><b>'+money(s.cost)+'</b><small>'+(s.cycle==='monthly'?'per month':(s.cycle==='yearly'?'per year':'per week')+' · '+money(mo(s))+'/mo')+'</small></span>';
+    b.onclick=function(){sopen(s.id)};box.appendChild(b);
+  });
+}
+function sopen(id){sEdit=id;var s=subs.filter(function(x){return x.id===id})[0];
+  $('smt').textContent=s?'Edit subscription':'Add a subscription';$('s-name').value=s?s.name:'';$('s-cost').value=s?s.cost:'';$('s-cycle').value=s?s.cycle:'monthly';$('s-catin').value=s?s.cat:'';$('s-date').value=s?s.date:'';
+  $('s-del').style.display=s?'':'none';$('smodal').className='on';$('s-name').focus()}
+function sclose(){$('smodal').className=''}
+$('sadd').onclick=function(){sopen(null)};$('s-cancel').onclick=sclose;
+$('s-save').onclick=function(){
+  var n=$('s-name').value.trim(),c=parseFloat($('s-cost').value);
+  if(!n){$('s-name').focus();toast('Add a name first');return}
+  if(isNaN(c)||c<0){$('s-cost').focus();toast('Add the cost');return}
+  var rec={name:n,cost:c,cycle:$('s-cycle').value,cat:$('s-catin').value.trim()||'Other',date:$('s-date').value};
+  if(sEdit)subs=subs.map(function(s){return s.id===sEdit?Object.assign({},s,rec,{demo:false}):s});else subs.push(Object.assign({id:uid()},rec));
+  ssave();sclose();srender();toast('Saved');
+};
+$('s-del').onclick=function(){subs=subs.filter(function(s){return s.id!==sEdit});ssave();sclose();srender();toast('Removed')};
+$('s-demo').onclick=function(){subs=subs.filter(function(s){return !s.demo});ssave();srender();toast('Samples cleared')};
+$('s-cat').onchange=srender;$('s-sort').onchange=srender;
+$('smodal').addEventListener('click',function(e){if(e.target===$('smodal'))sclose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')sclose()});
+function showPage(p){['books','subs','wish'].forEach(function(k){$('pg-'+k).hidden=k!==p;$('nav-'+k).classList.toggle('act',k===p)});if(p==='books')render();else if(p==='subs')srender();else wrender()}
+$('nav-books').onclick=function(){showPage('books')};$('nav-subs').onclick=function(){showPage('subs')};$('nav-wish').onclick=function(){showPage('wish')};
+
+/* wishlist */
+var WKEY='sanya-wish-v1',wishes=wload(),wEdit=null,wImg='',wFilter='all',wView='gallery';
+function wload(){try{var r=localStorage.getItem(WKEY);if(r)return JSON.parse(r)}catch(e){}return []}
+function wsave(){try{localStorage.setItem(WKEY,JSON.stringify(wishes))}catch(e){toast('Could not save, try a smaller picture')}}
+function wthumb(w){return w.img?'<img alt="" src="'+w.img+'">':'🎀'}
+function wprice(w){return w.price!=null&&w.price!==''?money(+w.price):''}
+function wtag(w){var b=document.createElement('button');b.className='tag '+w.status;b.textContent=w.status==='have'?'Have it ✓':'Want it';
+  b.onclick=function(e){e.stopPropagation();w.status=w.status==='have'?'want':'have';wsave();wrender();toast(w.status==='have'?'Yay, you got it!':'Back on the wishlist')};return b}
+function wbind(d,w){d.onclick=function(){wopen(w.id)};d.onkeydown=function(e){if(e.key==='Enter')wopen(w.id)}}
+function wcard(w){var d=document.createElement('div');d.className='wcard';d.tabIndex=0;
+  d.innerHTML='<div class="wimg">'+wthumb(w)+'</div><div class="wbody"><b>'+esc(w.name)+'</b>'+(wprice(w)?'<small>'+wprice(w)+'</small>':'')+(w.link?'<a href="'+w.link+'" target="_blank" rel="noopener">Link</a>':'')+'</div>';
+  var a=d.querySelector('a');if(a)a.onclick=function(e){e.stopPropagation()};d.lastChild.appendChild(wtag(w));wbind(d,w);return d}
+function wrow(w){var d=document.createElement('div');d.className='srow';d.tabIndex=0;
+  d.innerHTML='<span class="dot">'+wthumb(w)+'</span><span class="m"><b>'+esc(w.name)+'</b><small>'+wprice(w)+'</small></span>';
+  var c=document.createElement('span');c.className='c';c.appendChild(wtag(w));d.appendChild(c);wbind(d,w);return d}
+function wgrid(list){var g=document.createElement('div');g.className='wgrid';list.forEach(function(w){g.appendChild(wcard(w))});return g}
+function wrender(){
+  var have=wishes.filter(function(w){return w.status==='have'}).length,box=$('w-body');
+  $('wcount').textContent=wishes.length?(wishes.length-have)+' still wanted · '+have+' got':'Nothing here yet. Add your first wish.';
+  document.querySelectorAll('#w-filter button').forEach(function(b){b.classList.toggle('on',b.dataset.f===wFilter)});
+  document.querySelectorAll('#w-view button').forEach(function(b){b.classList.toggle('on',b.dataset.v===wView)});
+  var list=wView==='board'?wishes:wishes.filter(function(w){return wFilter==='all'||w.status===wFilter});
+  box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="empty">'+(wishes.length?'Nothing in this view.':'Tap + Add wish to start your list.')+'</div>';return}
+  if(wView==='list'){var l=document.createElement('div');l.className='slist';list.forEach(function(w){l.appendChild(wrow(w))});box.appendChild(l)}
+  else if(wView==='board'){var bd=document.createElement('div');bd.className='wboard';
+    [['want','Want it'],['have','Have it ✓']].forEach(function(c){var col=document.createElement('div');col.className='wcol';col.innerHTML='<h3>'+c[1]+'</h3>';col.appendChild(wgrid(list.filter(function(w){return w.status===c[0]})));bd.appendChild(col)});box.appendChild(bd)}
+  else box.appendChild(wgrid(list));
+}
+$('w-filter').onclick=function(e){var f=e.target.dataset&&e.target.dataset.f;if(f){wFilter=f;wrender()}};
+$('w-view').onclick=function(e){var v=e.target.dataset&&e.target.dataset.v;if(v){wView=v;wrender()}};
+function wprev(){var p=$('w-prev');p.innerHTML='';if(wImg){var i=document.createElement('img');i.alt='';i.src=wImg;p.appendChild(i)}else p.textContent='🎀';$('w-clear').style.display=wImg?'':'none'}
+function wopen(id){wEdit=id;var w=wishes.filter(function(x){return x.id===id})[0];
+  $('wmt').textContent=w?'Edit wish':'Add a wish';$('w-name').value=w?w.name:'';$('w-price').value=w&&w.price!=null?w.price:'';$('w-status').value=w?w.status:'want';$('w-link').value=w?w.link:'';wImg=w?w.img:'';wprev();
+  $('w-del').style.display=w?'':'none';$('wmodal').className='on';$('w-name').focus()}
+function wclose(){$('wmodal').className=''}
+$('wadd').onclick=function(){wopen(null)};$('w-cancel').onclick=wclose;
+$('w-clear').onclick=function(){wImg='';wprev()};
+$('w-file').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wImg=c.toDataURL('image/jpeg',.8);wprev()};im.onerror=function(){toast('That picture could not be read')};im.src=r.result};
+  r.readAsDataURL(f);e.target.value=''};
+$('w-save').onclick=function(){
+  var n=$('w-name').value.trim();if(!n){$('w-name').focus();toast('Add a name first');return}
+  var p=parseFloat($('w-price').value),l=$('w-link').value.trim();if(l&&!/^https?:\/\//i.test(l))l='https://'+l;
+  var rec={name:n,price:isNaN(p)?null:p,status:$('w-status').value,link:l?encodeURI(l):'',img:wImg};
+  if(wEdit)wishes=wishes.map(function(w){return w.id===wEdit?Object.assign({},w,rec):w});else wishes.unshift(Object.assign({id:uid()},rec));
+  wsave();wclose();wrender();toast('Saved');
+};
+$('w-del').onclick=function(){wishes=wishes.filter(function(w){return w.id!==wEdit});wsave();wclose();wrender();toast('Removed')};
+$('wmodal').addEventListener('click',function(e){if(e.target===$('wmodal'))wclose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')wclose()});
 </script>
 </body>
 </html>

@@ -10,6 +10,7 @@
 - SUBSCRIPTION TRACKER - 
 - Subscription tracker with cost and total amount and categorizations
 - Potential reminders // maybe later on
+- Wish list : add the total cost of the things I want to buy vs the things I have to show the amount of money spent in total. 
 
 - STICKY NOTES -
 - Note taking sticky notes that auto save
